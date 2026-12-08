@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#050814"/>
+      <stop offset="100%" stop-color="#091526"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="75%" cy="30%" r="55%">
+      <stop offset="0%" stop-color="#00f3ff" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#00f3ff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="420" fill="url(#bg)"/>
+  <rect width="800" height="420" fill="url(#glow)"/>
+  <g stroke="#ffffff" stroke-opacity="0.05" stroke-width="1">
+    <path d="M0 70 H800 M0 140 H800 M0 210 H800 M0 280 H800 M0 350 H800"/>
+    <path d="M100 0 V420 M200 0 V420 M300 0 V420 M400 0 V420 M500 0 V420 M600 0 V420 M700 0 V420"/>
+  </g>
+  <rect x="60" y="55" width="440" height="310" rx="18" fill="#0b101d" stroke="#00f3ff" stroke-opacity="0.35"/>
+  <circle cx="88" cy="80" r="5" fill="#ff5f56"/>
+  <circle cx="106" cy="80" r="5" fill="#ffbd2e"/>
+  <circle cx="124" cy="80" r="5" fill="#27c93f"/>
+  <text x="150" y="84" fill="#64748b" font-family="monospace" font-size="13">codepilot // docker-sandbox</text>
+  <text x="85" y="130" fill="#00f3ff" font-family="monospace" font-size="15">$ task: "Refactor auth &amp; add JWT"</text>
+  <text x="85" y="165" fill="#94a3b8" font-family="monospace" font-size="13">[FAISS] Retrieved 6 relevant chunks</text>
+  <rect x="85" y="185" width="380" height="28" rx="6" fill="#10b981" fill-opacity="0.14"/>
+  <text x="98" y="204" fill="#34d399" font-family="monospace" font-size="13">+ verify_jwt_token(req.headers)</text>
+  <rect x="85" y="220" width="380" height="28" rx="6" fill="#ef4444" fill-opacity="0.14"/>
+  <text x="98" y="239" fill="#f87171" font-family="monospace" font-size="13">- allow_legacy_session(cookie)</text>
+  <text x="85" y="280" fill="#38bdf8" font-family="monospace" font-size="13">[SANDBOX] pytest: 14/14 passed</text>
+  <text x="85" y="315" fill="#a855f7" font-family="monospace" font-size="13">[DIFF] Ready for human approval ✓</text>
+  <g transform="translate(545, 95)">
+    <circle cx="95" cy="95" r="78" fill="none" stroke="#00f3ff" stroke-opacity="0.25" stroke-dasharray="6 6" stroke-width="2"/>
+    <circle cx="95" cy="95" r="52" fill="#00f3ff" fill-opacity="0.08" stroke="#00f3ff" stroke-opacity="0.5"/>
+    <text x="95" y="92" text-anchor="middle" fill="#00f3ff" font-family="monospace" font-size="15" font-weight="bold">FAISS</text>
+    <text x="95" y="112" text-anchor="middle" fill="#cbd5e1" font-family="monospace" font-size="11">AGENT LOOP</text>
+  </g>
+</svg>

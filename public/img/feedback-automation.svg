@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#140c04"/>
+      <stop offset="100%" stop-color="#221206"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="420" fill="url(#bg)"/>
+  <rect width="800" height="420" fill="url(#glow)"/>
+  <line x1="215" y1="210" x2="325" y2="210" stroke="#f59e0b" stroke-width="3" stroke-opacity="0.6"/>
+  <line x1="475" y1="210" x2="585" y2="145" stroke="#f59e0b" stroke-width="3" stroke-opacity="0.6"/>
+  <line x1="475" y1="210" x2="585" y2="275" stroke="#10b981" stroke-width="3" stroke-opacity="0.6"/>
+  <rect x="65" y="160" width="150" height="100" rx="16" fill="#1c140b" stroke="#f59e0b" stroke-opacity="0.5"/>
+  <text x="140" y="205" text-anchor="middle" fill="#fbbf24" font-family="monospace" font-size="14" font-weight="bold">n8n</text>
+  <text x="140" y="228" text-anchor="middle" fill="#cbd5e1" font-family="monospace" font-size="11">Webhook Form</text>
+  <rect x="325" y="150" width="150" height="120" rx="18" fill="#231609" stroke="#fb923c" stroke-opacity="0.7" stroke-width="2"/>
+  <text x="400" y="202" text-anchor="middle" fill="#ffffff" font-family="monospace" font-size="15" font-weight="bold">GROQ AI</text>
+  <text x="400" y="226" text-anchor="middle" fill="#fdba74" font-family="monospace" font-size="11">Sentiment + Reply</text>
+  <rect x="585" y="95" width="155" height="90" rx="16" fill="#1c140b" stroke="#f87171" stroke-opacity="0.55"/>
+  <text x="662" y="138" text-anchor="middle" fill="#fca5a5" font-family="monospace" font-size="14" font-weight="bold">Gmail API</text>
+  <text x="662" y="158" text-anchor="middle" fill="#cbd5e1" font-family="monospace" font-size="11">Auto-Response</text>
+  <rect x="585" y="235" width="155" height="90" rx="16" fill="#0d1c14" stroke="#34d399" stroke-opacity="0.55"/>
+  <text x="662" y="278" text-anchor="middle" fill="#6ee7b7" font-family="monospace" font-size="14" font-weight="bold">Google Sheets</text>
+  <text x="662" y="298" text-anchor="middle" fill="#cbd5e1" font-family="monospace" font-size="11">Live Log Sync</text>
+</svg>

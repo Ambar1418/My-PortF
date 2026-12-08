@@ -8,59 +8,43 @@ import Experience from "@/components/Experience";
 import Projects from "@/components/Projects";
 import Certificates from "@/components/Certificates";
 import Contact from "@/components/Contact";
+import PortfolioChatbot from "@/components/PortfolioChatbot";
+import IntroCurtain from "@/components/IntroCurtain";
 import { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 
 export default function Home() {
-  const [loading, setLoading] = useState(true);
+  const [mouse, setMouse] = useState({ x: -500, y: -500 });
 
   useEffect(() => {
-    // Simulate initial loading sequence for that "OS Boot" feel
-    const timer = setTimeout(() => {
-      setLoading(false);
-    }, 1500);
-    return () => clearTimeout(timer);
+    const handleMove = (e: MouseEvent) => {
+      setMouse({ x: e.clientX, y: e.clientY });
+    };
+    window.addEventListener("mousemove", handleMove, { passive: true });
+    return () => window.removeEventListener("mousemove", handleMove);
   }, []);
 
   return (
-    <div className="relative w-full min-h-screen">
-      <AnimatePresence>
-        {loading ? (
-          <motion.div
-            key="loader"
-            initial={{ opacity: 1 }}
-            exit={{ opacity: 0, scale: 1.05 }}
-            transition={{ duration: 0.8, ease: "easeInOut" }}
-            className="fixed inset-0 z-[200] bg-black flex flex-col items-center justify-center"
-          >
-            <div className="relative flex items-center justify-center w-24 h-24 mb-8">
-              <motion.div 
-                animate={{ rotate: 360 }}
-                transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
-                className="absolute inset-0 rounded-full border-t-2 border-neon-blue border-r-2 border-r-transparent"
-              />
-              <motion.div 
-                animate={{ rotate: -360 }}
-                transition={{ duration: 1.5, repeat: Infinity, ease: "linear" }}
-                className="absolute inset-2 rounded-full border-b-2 border-neon-purple border-l-2 border-l-transparent"
-              />
-              <span className="text-xl">⚡</span>
-            </div>
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.5, repeat: Infinity, repeatType: "reverse" }}
-              className="font-mono text-xs text-neon-cyan tracking-[0.2em] uppercase"
-            >
-              Initializing System
-            </motion.div>
-          </motion.div>
-        ) : null}
-      </AnimatePresence>
+    <div className="relative w-full min-h-screen bg-[#050505] bg-cyber-grid">
+      {/* Interactive cursor spotlight (itomdev-inspired subtle paint/glow reveal) */}
+      <div
+        className="fixed inset-0 pointer-events-none z-0 transition-opacity duration-300"
+        style={{
+          background: `radial-gradient(520px circle at ${mouse.x}px ${mouse.y}px, rgba(0, 243, 255, 0.08), rgba(188, 19, 254, 0.04) 40%, transparent 70%)`,
+        }}
+      />
+
+      {/* Ambient dark-theme neural glows */}
+      <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
+        <div className="absolute -top-40 -left-40 w-[500px] h-[500px] rounded-full bg-neon-blue/10 blur-[140px]" />
+        <div className="absolute top-1/2 -right-40 w-[500px] h-[500px] rounded-full bg-neon-purple/10 blur-[140px]" />
+      </div>
+
+      {/* SVG Tear / Split-Curtain Intro */}
+      <IntroCurtain />
 
       <TopStatus />
-      
-      <div className="max-w-7xl mx-auto w-full px-6 md:px-12 lg:px-24 flex flex-col gap-24 pb-32">
+
+      <div className="relative z-10 max-w-7xl mx-auto w-full px-6 md:px-12 lg:px-24 flex flex-col gap-24 pb-32">
         <Hero />
         <About />
         <Experience />
@@ -70,6 +54,7 @@ export default function Home() {
       </div>
 
       <BottomNav />
+      <PortfolioChatbot />
     </div>
   );
 }
